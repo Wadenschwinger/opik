@@ -3,6 +3,8 @@ import usePluginsStore from "@/store/PluginsStore";
 import AppDebugInfo from "@/v2/layout/AppDebugInfo/AppDebugInfo";
 import SettingsMenu from "../SettingsMenu/SettingsMenu";
 import SupportHub from "@/v2/layout/SupportHub/SupportHub";
+import { ArrowLeftRight } from "lucide-react";
+import { setVersionOverride } from "@/lib/workspaceVersion";
 
 const TopBar = () => {
   const UserMenu = usePluginsStore((state) => state.UserMenu);
@@ -15,6 +17,13 @@ const TopBar = () => {
 
       <div className="flex items-center gap-2">
         <AppDebugInfo />
+        <button
+          className="flex items-center gap-1 rounded border px-2 py-1 text-xs text-muted-foreground hover:bg-muted"
+          onClick={() => setVersionOverride("v1")}
+        >
+          <ArrowLeftRight className="size-3" />
+          v1
+        </button>
         <SupportHub />
         {UserMenu ? <UserMenu /> : <SettingsMenu />}
       </div>
